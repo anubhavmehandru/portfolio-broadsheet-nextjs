@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.pem
+.env*
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+
+# Real site content — kept out of the repo. The committed template is
+# lib/data.example.ts; CI restores this from the DATA_TS_B64 secret.
+/lib/data.ts
+# Base64 of data.ts generated for the GitHub secret — never commit it.
+/DATA_TS_B64.txt

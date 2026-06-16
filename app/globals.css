@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Colour tokens (RGB channels so Tailwind opacity modifiers work) ---- */
+:root {
+  --c-paper: 235 230 218; /* #EBE6DA  page surface  */
+  --c-paper-dim: 225 219 204;
+  --c-ink: 22 20 13; /* #16140D  primary text  */
+  --c-ink-soft: 70 66 47; /* secondary text         */
+  --c-ink-faint: 138 132 112; /* tertiary / meta    */
+  --c-rule: 201 194 175; /* hairlines & borders     */
+  --c-signal: 214 57 27; /* #D6391B  accent         */
+  --c-signal-deep: 168 41 16;
+  --c-on-signal: 251 247 238; /* text on the accent  */
+  --grain-opacity: 0.4;
+  --grain-blend: multiply;
+}
+
+.dark {
+  --c-paper: 19 18 13; /* #13120D  warm near-black */
+  --c-paper-dim: 28 27 20;
+  --c-ink: 236 231 218; /* #ECE7DA  warm off-white */
+  --c-ink-soft: 176 170 151;
+  --c-ink-faint: 112 108 92;
+  --c-rule: 56 53 44; /* #38352C */
+  --c-signal: 240 90 54; /* slightly brighter for dark */
+  --c-signal-deep: 214 57 27;
+  --c-on-signal: 251 247 238;
+  --grain-opacity: 0.22;
+  --grain-blend: overlay;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background-color: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv01";
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: rgb(var(--c-signal));
+  color: rgb(var(--c-on-signal));
+}
+
+/* film grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---- Lenis smooth scroll ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer utilities {
+  .mono-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft;
+  }
+
+  /* Underline that draws in from the left on hover */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
